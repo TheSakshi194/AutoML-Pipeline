@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Header -->
+    <div class="card bg-primary text-white mb-4">
+        <div class="card-body text-center">
+            <h2>Model Selection Explanation</h2>
+            <p class="mb-0">Understanding why your best model was chosen</p>
+        </div>
+    </div>
+    
+    {% if explanation %}
+    
+    <!-- Best Model Card -->
+    <div class="card border-success mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h3>🏆 {{ explanation.best_model }}</h3>
+                    <p class="mb-0">Selected as the best model for your dataset</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <h2 class="text-success">{{ "%.2f"|format(explanation.best_score * 100) }}%</h2>
+                    <small>{{ explanation.metric_used }} Score</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Why Selected -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">
+            <h5>Why was this model selected?</h5>
+        </div>
+        <div class="card-body">
+            <p>The model was selected based on <strong>{{ explanation.metric_used }}</strong> score.</p>
+            <ul>
+                <li><strong>Best Model:</strong> {{ explanation.best_model }}</li>
+                <li><strong>Score:</strong> {{ "%.4f"|format(explanation.best_score) }}</li>
+            </ul>
+            <div class="alert alert-info">
+                This model achieved the highest {{ explanation.metric_used }} score among all models tested.
+            </div>
+        </div>
+    </div>
+    
+    <!-- Model Comparison Table -->
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5>Model Comparison Analysis</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Rank</th>
+                            <th>Model Name</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for model in explanation.comparison %}
+                        <tr style="{% if model.is_best %}background-color: #d4edda;{% endif %}">
+                            <td>#{{ loop.index }}</td>
+                            <td>
+                                <strong>{{ model.name }}</strong>
+                                {% if model.is_best %}
+                                    <span class="badge bg-success">BEST</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ "%.4f"|format(model.score) }}</td>
+                            <td>
+                                {% if model.is_best %}
+                                    Selected ✓
+                                {% else %}
+                                    {{ "%.1f"|format(model.improvement) }}% lower
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="text-center mb-4">
+        <a href="/results" class="btn btn-primary">View Full Results</a>
+        <a href="/predict" class="btn btn-success">Make Predictions</a>
+        <a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+    </div>
+    
+    {% else %}
+    <div class="alert alert-warning">
+        <p>No model explanation available. Please train a model first.</p>
+        <a href="/upload" class="btn btn-primary">Upload Dataset</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

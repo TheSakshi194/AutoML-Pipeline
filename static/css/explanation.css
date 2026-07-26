@@ -1,0 +1,207 @@
+/* Model Explanation Page Styles */
+.exp-container {
+    margin-top: 2rem;
+}
+
+.exp-header {
+    background-color: #007bff;
+    color: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.exp-best-card {
+    background-color: #d4edda;
+    border: 2px solid #28a745;
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.exp-reason-box {
+    background-color: #f8f9fa;
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+    border-left: 4px solid #28a745;
+}
+
+.exp-metric-tag {
+    background-color: #e9ecef;
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    margin: 0.125rem;
+    display: inline-block;
+    font-size: 0.75rem;
+}
+
+.exp-score-value {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.exp-diff-badge {
+    background-color: #fff3cd;
+    color: #856404;
+    border-radius: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    display: inline-block;
+}
+
+.exp-progress {
+    height: 0.5rem;
+    background-color: #e9ecef;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    margin-top: 0.25rem;
+}
+
+.exp-progress-bar {
+    background-color: #007bff;
+    height: 100%;
+    border-radius: 0.25rem;
+}
+
+.exp-progress-bar-success {
+    background-color: #28a745;
+}
+
+.exp-table-responsive {
+    overflow-x: auto;
+}
+
+.exp-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.exp-table th {
+    background-color: #343a40;
+    color: white;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.exp-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.exp-best-row {
+    background-color: #d4edda;
+    font-weight: bold;
+}
+
+.exp-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+
+.exp-badge-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.exp-badge-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.exp-badge-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.exp-badge-info {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.exp-alert {
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.25rem;
+    margin-top: 1rem;
+}
+
+.exp-alert-info {
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+}
+
+.exp-alert-success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.exp-btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    font-size: 1.25rem;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    margin: 0 0.25rem;
+}
+
+.exp-btn-primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+}
+
+.exp-btn-success {
+    background-color: #28a745;
+    color: white;
+    border: none;
+}
+
+.exp-btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+}
+
+.exp-btn:hover {
+    opacity: 0.9;
+    text-decoration: none;
+    color: white;
+}
+
+.exp-text-center {
+    text-align: center;
+}
+
+.exp-text-end {
+    text-align: right;
+}
+
+.exp-text-success {
+    color: #28a745;
+}
+
+.exp-mt-4 {
+    margin-top: 1.5rem;
+}
+
+.exp-mb-4 {
+    margin-bottom: 1.5rem;
+}
+
+.exp-mb-0 {
+    margin-bottom: 0;
+}
+
+.exp-mt-3 {
+    margin-top: 1rem;
+}
+
+.exp-ms-2 {
+    margin-left: 0.5rem;
+}
